@@ -1,0 +1,39 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from nltk.sentiment import SentimentIntensityAnalyzer
+import nltk
+nltk.download('vader_lexicon')
+reviews = [
+    "This product is amazing and works perfectly.",
+    "I am very disappointed with the quality.",
+    "The delivery was okay, nothing special.",
+    "Excellent service and great experience.",
+    "Worst purchase I have ever made.",
+    "The product is good and useful.",
+    "Not bad, but could be better.",
+    "Fantastic quality and fast shipping.",
+    "Terrible customer support.",
+    "Average product for the price."
+]
+df = pd.DataFrame(reviews, columns=['Review'])
+sia = SentimentIntensityAnalyzer()
+def analyze_sentiment(text):
+    score = sia.polarity_scores(text)['compound']
+
+    if score >= 0.05:
+        return "Positive"
+    elif score <= -0.05:
+        return "Negative"
+    else:
+        return "Neutral"
+df['Sentiment'] = df['Review'].apply(analyze_sentiment)
+print("\nSentiment Analysis Results:\n")
+print(df)
+sentiment_counts = df['Sentiment'].value_counts()
+plt.figure(figsize=(8, 5))
+sentiment_counts.plot(kind='bar')
+plt.title('Sentiment Analysis Results')
+plt.xlabel('Sentiment')
+plt.ylabel('Count')
+plt.grid(axis='y')
+plt.show()
